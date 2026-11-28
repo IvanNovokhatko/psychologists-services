@@ -1,4 +1,3 @@
-@import "normalize.css" layer(base);
 @import "tailwindcss";
 
 @theme {
@@ -10,7 +9,10 @@
   --color-button: #54be96;
   --color-button-hover: #36a379;
   --color-green-light: rgba(84, 190, 150, 0.2);
+  --color-green-accent: #38CD3E;
   --color-main: #191a15;
+  --color-second: #8a8a89;
+  --color-text: rgba(25, 26, 21, 0.5);
   --color-border: rgba(25, 26, 21, 0.102);
   --color-yellow: #fbc75e;
   --color-violet: #4535af;
