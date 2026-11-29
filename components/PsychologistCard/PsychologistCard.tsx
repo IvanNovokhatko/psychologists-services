@@ -32,7 +32,7 @@ export default function PsychologistCard() {
           <p className="leading-[1.25] text-text">
             Dr. Sarah Davis is a highly experienced and licensed psychologist specializing in Depression and Mood Disorders. With 12 years of practice, she has helped numerous individuals overcome their depression and regain control of their lives. Dr. Davis is known for her empathetic and understanding approach to therapy, making her clients feel comfortable and supported throughout their journey to better mental health.
           </p>
-          <button type="button" className="mt-[14px] font-medium leading-[1.5] underline underline-offset-2 hover:scale-98 focus:scale-98 focus:outline-none transmition-transform duration-250 ease-in-out cursor-pointer">Read more</button>
+          <button type="button" className="mt-[14px] font-medium leading-[1.5] underline underline-offset-2 focus:outline-none cursor-pointer">Read more</button>
 
           <div className="hidden">
             <ul className="flex flex-col gap-[25px] mt-12">

@@ -5,7 +5,7 @@ import LoadMore from "@/components/LoadMore/LoadMore";
 export default function Psychologists() {
   return (
     <>
-      <section>
+      <section className="mx-auto py-16 w-full max-w-[1184px]">
         <Filters />
         <PsychologistList />
         <LoadMore />
