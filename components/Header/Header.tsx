@@ -7,7 +7,7 @@ export default function Header() {
   const pathname = usePathname();
   return (
     <>
-      <header className="border-b border-border bg-bg-primary">
+      <header className={`border-b border-border ${pathname === "/" ? "bg-bg-primary" : "bg-bg-secondary"} `}>
         <div className="flex items-center mx-auto h-24 max-w-[1184px]">
           <Link href="/" className="group font-bold text-xl/[1.2] tracking-tight focus:outline-none hover:text-button focus:text-button transition-color duration-250 ease-in-out"><span className="text-button group-hover:text-main group-focus:text-main transition-color duration-250 ease-in-out">psychologists.</span>services</Link>
 
