@@ -13,7 +13,7 @@ export default function Hero() {
           <div>
             <h1 className="mb-5 mt-0 max-w-[595px] font-semibold text-[80px]/[1.02] tracking-tight">The road to the <span className="italic text-button">depths</span> of the human soul</h1>
             <p className="mb-10 max-w-[510px] font-medium text-lg/[1.33] tracking-tight">We help you to reveal your potential, overcome challenges and find a guide in your own life with the help of our experienced psychologists.</p>
-            <Link href="/psychologists" className="flex justify-center items-center w-full max-w-[235px] h-15 tracking-tight text-xl/[1.2] text-bg-primary rounded-4xl bg-button focus:outline-none focus:bg-button-hover hover:bg-button-hover transition-background duration-250 ease-in-out">Get started <GoArrowUpRight className="ml-3" size={25} strokeWidth={0.5} /></Link>
+            <Link href="/psychologists" className="flex justify-center items-center w-full max-w-[235px] h-15 tracking-tight text-xl/[1.2] text-bg-primary rounded-4xl bg-button focus:outline-none focus:bg-button-hover hover:bg-button-hover transition-colors duration-250 ease-in-out">Get started <GoArrowUpRight className="ml-3" size={25} strokeWidth={0.5} /></Link>
           </div>
 
           <div className="relative">
