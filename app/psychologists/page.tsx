@@ -20,7 +20,7 @@ export default function Psychologists() {
     <>
       <section className="mx-auto py-16 w-full max-w-[1184px]">
         <Filters />
-        <PsychologistList />
+        <PsychologistList psychologists={psychologists} />
         <LoadMore />
       </section>
     </>
