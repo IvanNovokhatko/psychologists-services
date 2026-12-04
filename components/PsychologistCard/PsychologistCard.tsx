@@ -1,14 +1,19 @@
+'use client'
+
 import { Psychologist } from "@/types/psychologist";
 import { Rewind } from "lucide-react";
 import Image from "next/image";
 import { FaRegHeart } from "react-icons/fa6";
 import { FaStar } from "react-icons/fa6";
+import { useState } from "react";
 
 interface PsychologistCardProps {
   psychologist: Psychologist;
 };
 
 export default function PsychologistCard({ psychologist }: PsychologistCardProps) {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <>
       <li className="flex gap-6 p-6 mx-auto w-full max-w-[1184px] bg-bg-primary rounded-3xl">
@@ -38,26 +43,30 @@ export default function PsychologistCard({ psychologist }: PsychologistCardProps
           <p className="leading-[1.25] text-text">
             {psychologist.about}
           </p>
-          <button type="button" className="mt-[14px] font-medium leading-[1.5] underline underline-offset-2 focus:outline-none cursor-pointer">Read more</button>
+          {!expanded && <button type="button" onClick={() => setExpanded(true)} className="mt-[14px] font-medium leading-[1.5] underline underline-offset-2 focus:outline-none cursor-pointer">Read more</button>}
 
-          <div className="hidden">
-            <ul className="flex flex-col gap-[25px] mt-12">
-              {psychologist.reviews.slice(0, 2).map(
-                (review) => <li key={review.reviewer}>
-                <div className="flex gap-3 items-center mb-4">
-                  <span className="flex justify-center items-center w-11 h-11 font-medium text-xl text-button bg-green-light rounded-full">{review.reviewer.trim().charAt(0).toUpperCase()}</span>
-                  <div>
-                    <h3 className="mb-1 font-medium leading-[1.25]">{review.reviewer}</h3>
-                    <p className="flex gap-2 font-medium text-sm/[1.29] fill-yellow"><FaStar fill="current" size={16}/>{review.rating}</p>
+          <div className={`grid transition-[grid-template-rows] duration-250 ease-out ${
+            expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}>
+            <div className="overflow-hidden">
+              <ul className="flex flex-col gap-[25px] mt-12">
+                {psychologist.reviews.slice(0, 2).map(
+                  (review) => <li key={review.reviewer}>
+                  <div className="flex gap-3 items-center mb-4">
+                    <span className="flex justify-center items-center w-11 h-11 font-medium text-xl text-button bg-green-light rounded-full">{review.reviewer.trim().charAt(0).toUpperCase()}</span>
+                    <div>
+                      <h3 className="mb-1 font-medium leading-[1.25]">{review.reviewer}</h3>
+                      <p className="flex gap-2 font-medium text-sm/[1.29] fill-yellow"><FaStar fill="current" size={16}/>{review.rating}</p>
+                    </div>
                   </div>
-                </div>
 
-                <p className="leading-[1.25] text-text">{review.comment}</p>
-              </li>
-              )}
-            </ul>
+                  <p className="leading-[1.25] text-text">{review.comment}</p>
+                </li>
+                )}
+              </ul>
 
-            <button type="button" className="mt-10 py-[14px] px-8 w-full max-w-[227px] h-12 leading-[1.25] tracking-tight text-bg-primary bg-button hover:bg-button-hover focus:bg-button-hover focus:outline-none transmition-background duration-250 ease-in-out rounded-[30px]">Make an appointment</button>
+              <button type="button" className="mt-10 py-[14px] px-8 w-full max-w-[227px] h-12 leading-[1.25] tracking-tight text-bg-primary bg-button hover:bg-button-hover focus:bg-button-hover focus:outline-none transmition-background duration-250 ease-in-out rounded-[30px]">Make an appointment</button>
+            </div>
           </div>
         </div>
       </li>
