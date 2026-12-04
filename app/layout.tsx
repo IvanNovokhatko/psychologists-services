@@ -3,6 +3,7 @@ import { Inter, Geist } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header/Header";
 import { cn } from "@/lib/utils";
+import { Toaster } from 'react-hot-toast';
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header/>
         <main>
           {children}
+          <Toaster/>
         </main>
       </body>
     </html>
