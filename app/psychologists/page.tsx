@@ -9,19 +9,41 @@ import type { Psychologist } from "@/types/psychologist";
 
 export default function Psychologists() {
   const [psychologists, setPsychologists] = useState<Psychologist[]>([]);
+  const [lastkey, setLastkey] = useState(0);
+  const [hasMore, setHasMore] = useState(true);
+
+  const PER_PAGE = 3;
 
   useEffect(() => {
-    getPsychologists().then((data) => {
-      setPsychologists(data);
+    let ignore = false;
+
+    getPsychologists(PER_PAGE, 0).then((data) => {
+      if (!ignore) {
+        setPsychologists(data);
+        setHasMore(data.length === PER_PAGE);
+      }
     });
+
+    return () => {
+      ignore = true;
+    };
   }, []);
+
+  const handleLoadMore = async () => {
+    const nextKey = lastkey + PER_PAGE;
+    const data = await getPsychologists(PER_PAGE, nextKey);
+
+    setPsychologists((p) => [...p, ...data]);
+    setLastkey(nextKey);
+    setHasMore(data.length === PER_PAGE);
+  };
 
   return (
     <>
       <section className="mx-auto py-16 w-full max-w-[1184px]">
         <Filters />
         <PsychologistList psychologists={psychologists} />
-        <LoadMore />
+        {hasMore && <LoadMore onLoadMore={handleLoadMore} />}
       </section>
     </>
   );

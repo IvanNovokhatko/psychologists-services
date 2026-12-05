@@ -1,7 +1,6 @@
 'use client'
 
 import { Psychologist } from "@/types/psychologist";
-import { Rewind } from "lucide-react";
 import Image from "next/image";
 import { FaRegHeart } from "react-icons/fa6";
 import { FaStar } from "react-icons/fa6";
@@ -19,7 +18,7 @@ export default function PsychologistCard({ psychologist }: PsychologistCardProps
       <li className="flex gap-6 p-6 mx-auto w-full max-w-[1184px] bg-bg-primary rounded-3xl">
         <div className="relative flex justify-center items-center min-w-30 min-h-30 max-w-30 max-h-30 border-2 border-green-light rounded-[30px]">
           <Image src={psychologist.avatar_url} alt={psychologist.name} width={96} height={96} className="rounded-[15px]"></Image>
-          <span className="absolute top-[9px] right-[14px] w-[14px] h-[14px] bg-green-accent border-3 border-bg-primary rounded-full"></span>
+          <span className="absolute top-[7px] right-[14px] w-[14px] h-[14px] bg-green-accent border-3 border-bg-primary rounded-full"></span>
         </div>
         <div className="w-full">
           <div className="flex justify-between mb-5">
