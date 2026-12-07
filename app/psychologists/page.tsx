@@ -9,7 +9,7 @@ import type { Psychologist } from "@/types/psychologist";
 
 export default function Psychologists() {
   const [psychologists, setPsychologists] = useState<Psychologist[]>([]);
-  const [lastkey, setLastkey] = useState(0);
+  const [filter, setFilter] = useState<string | null>('a to z');
   const [hasMore, setHasMore] = useState(true);
 
   const PER_PAGE = 3;
@@ -17,31 +17,30 @@ export default function Psychologists() {
   useEffect(() => {
     let ignore = false;
 
-    getPsychologists(PER_PAGE, 0).then((data) => {
+    getPsychologists(PER_PAGE, filter, null).then((data) => {
       if (!ignore) {
         setPsychologists(data);
         setHasMore(data.length === PER_PAGE);
       }
     });
 
-    return () => {
-      ignore = true;
-    };
-  }, []);
+    return () => { ignore = true; };
+  }, [filter]);
 
   const handleLoadMore = async () => {
-    const nextKey = lastkey + PER_PAGE;
-    const data = await getPsychologists(PER_PAGE, nextKey);
+    const lastPsy = psychologists[psychologists.length - 1] || null;
+    const data = await getPsychologists(PER_PAGE, filter, lastPsy);
 
     setPsychologists((p) => [...p, ...data]);
-    setLastkey(nextKey);
     setHasMore(data.length === PER_PAGE);
   };
+
+  const handleFilters = () => { };
 
   return (
     <>
       <section className="mx-auto py-16 w-full max-w-[1184px]">
-        <Filters />
+        <Filters setFilter={setFilter} />
         <PsychologistList psychologists={psychologists} />
         {hasMore && <LoadMore onLoadMore={handleLoadMore} />}
       </section>

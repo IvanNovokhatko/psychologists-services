@@ -1,19 +1,58 @@
-import { ref, query, get, limitToFirst, startAt, orderByKey } from "firebase/database";
+import { ref, query, get, limitToFirst, limitToLast, orderByKey, orderByChild, startAfter, endBefore, startAt, endAt } from "firebase/database";
 import { db } from "@/lib/api/firebase";
 import toast from 'react-hot-toast';
 import type { Psychologist } from "@/types/psychologist";
 
-export async function getPsychologists( PER_PAGE: number, lastkey: number ): Promise<Psychologist[]> {
-    
+export async function getPsychologists(PER_PAGE: number, filter: string | null, last?: Psychologist | null): Promise<Psychologist[]> {
   try {
-    const snapshot = await get(query(ref(db, 'psychologists'), orderByKey(), startAt(lastkey.toString()), limitToFirst(PER_PAGE)));
+    let q;
+    const dbRef = ref(db, 'psychologists');
+    const hasLast = last !== null && last !== undefined;
 
-      if (snapshot.exists()) {
-        return Object.values(snapshot.val());
-      } else {
-        toast.error("No data available")
-        return []
-      }
+    switch (filter) {
+      case 'z to a':
+        q = hasLast ? query(dbRef, orderByChild('name'), endBefore(last.name, last.id), limitToLast(PER_PAGE))
+          : query(dbRef, orderByChild('name'), limitToLast(PER_PAGE))
+        break
+      case 'less than 10':
+        q = hasLast ? query(dbRef, orderByChild('price_per_hour'), startAfter(last.price_per_hour, last.id), endAt(10), limitToFirst(PER_PAGE))
+          : query(dbRef, orderByChild('price_per_hour'), endAt(10), limitToFirst(PER_PAGE));
+        break
+      case 'greater than 10':
+        q = hasLast ? query(dbRef, orderByChild('price_per_hour'), startAfter(last.price_per_hour, last.id), limitToFirst(PER_PAGE))
+          : query(dbRef, orderByChild('price_per_hour'), startAt(10), limitToFirst(PER_PAGE));
+        break
+      case 'popular':
+        q = hasLast ? query(dbRef, orderByChild('rating'), startAfter(last.rating, last.id), limitToFirst(PER_PAGE))
+          : query(dbRef, orderByChild('rating'), startAt(4.5), limitToFirst(PER_PAGE));
+        break
+      case 'not popular':
+        q = hasLast ? query(dbRef, orderByChild('rating'), startAfter(last.rating, last.id), endAt(4.4), limitToFirst(PER_PAGE))
+          : query(dbRef, orderByChild('rating'), endAt(4.4), limitToFirst(PER_PAGE));
+        break
+      case 'show all':
+        q = hasLast ? query(dbRef, orderByKey(), startAfter(last.id ?? ''), limitToFirst(PER_PAGE))
+          : query(dbRef, orderByKey(), limitToFirst(PER_PAGE));
+        break
+      default:
+        q = hasLast ? query(dbRef, orderByChild('name'), startAfter(last.name, last.id), limitToFirst(PER_PAGE))
+          : query(dbRef, orderByChild('name'), limitToFirst(PER_PAGE));
+    }
+
+    const snapshot = await get(q);
+    if (!snapshot.exists()) {
+      toast.error("Data not found");
+      return []
+    };
+
+    const items: Psychologist[] = [];
+
+    snapshot.forEach((child) => { items.push({ id: child.key, ...child.val() } as Psychologist); });
+
+    if (filter === 'z to a') items.reverse();
+
+    return items;
+    
     } catch (error) {
       toast.error("Something went wrong")
       return []

@@ -1,4 +1,5 @@
 export interface Psychologist {
+    id?: string | undefined;
     about: string;
     avatar_url: string;
     experience: string;
