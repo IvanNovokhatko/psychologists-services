@@ -5,6 +5,7 @@ import Image from "next/image";
 import { FaRegHeart } from "react-icons/fa6";
 import { FaStar } from "react-icons/fa6";
 import { useState } from "react";
+import AppointmentForm from "../AppointmentForm/AppointmentForm";
 
 interface PsychologistCardProps {
   psychologist: Psychologist;
@@ -12,6 +13,7 @@ interface PsychologistCardProps {
 
 export default function PsychologistCard({ psychologist }: PsychologistCardProps) {
   const [expanded, setExpanded] = useState(false);
+  const [open, setOpen] = useState(true);
 
   return (
     <>
@@ -69,6 +71,8 @@ export default function PsychologistCard({ psychologist }: PsychologistCardProps
           </div>
         </div>
       </li>
+
+      {open && <AppointmentForm psychologist={psychologist} />}
     </>
   );
 }
