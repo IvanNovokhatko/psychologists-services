@@ -78,15 +78,16 @@ export default function AppointmentForm({ psychologist }: AppointmentFormProps) 
   })
 
   function onSubmit(data: z.infer<typeof formSchema>) {
-    toast.success("You succesfully submitted the data!")
-    console.log(data)
+    toast.success("You succesfully submitted the data!");
+    console.log(data);
+    form.reset();
   }
 
   return (
     <>
       <Dialog>
         <form id="appointment-form" onSubmit={form.handleSubmit(onSubmit)}>
-          <DialogTrigger render={<Button variant="default" className="mt-10 py-[14px] px-8 w-full max-w-[227px] h-12 leading-[1.25] tracking-tight text-bg-primary bg-button hover:bg-button-hover hover:text-bg-primary focus:bg-button-hover focus:text-bg-primary focus:outline-none active:bg-transparent active:border active:border-button-hover active:text-main transmition-background duration-250 ease-in-out rounded-[30px]">Make an appointment</Button>} />
+          <DialogTrigger render={<Button variant="default" className="mt-10 py-[14px] px-8 w-full max-w-[227px] h-12 leading-[1.25] tracking-tight font-medium text-bg-primary bg-button hover:bg-button-hover hover:text-bg-primary focus:bg-button-hover focus:text-bg-primary focus:outline-none active:bg-transparent active:border active:border-button-hover active:text-main transmition-background duration-250 ease-in-out rounded-[30px]">Make an appointment</Button>} />
           <DialogContent className="sm:max-w-sm w-150 sm:max-w-xl max-h-[90vh] overflow-y-auto no-scrollbar">
             <DialogHeader>
               <DialogTitle>Make an appointment with a psychologists</DialogTitle>
@@ -213,7 +214,7 @@ export default function AppointmentForm({ psychologist }: AppointmentFormProps) 
               />
               
             </FieldGroup>
-            <Button form="appointment-form" type="submit" className="flex justify-center items-center h-[52px] font-normal text-base/[1.25] text-bg-primary bg-button hover:bg-button-hover focus:bg-button-hover rounded-[30px] transition-colors duration-250 ease-in-out">Send</Button>
+            <Button form="appointment-form" type="submit" className="flex justify-center items-center h-[52px] font-normal text-base/[1.25] text-bg-primary bg-button hover:bg-button-hover focus:bg-button-hover rounded-[30px] active:bg-transparent active:border active:border-button-hover active:text-main transition-colors duration-250 ease-in-out">Send</Button>
           </DialogContent>
         </form>
       </Dialog>
