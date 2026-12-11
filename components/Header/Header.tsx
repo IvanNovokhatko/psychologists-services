@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
 import RegistrationForm from "../RegistrationForm/RegistrationForm";
+import LoginForm from "../LoginForm/LoginForm";
 
 export default function Header() {
   const pathname = usePathname();
@@ -19,7 +19,7 @@ export default function Header() {
           </nav>
         
           <div className="flex gap-2 ml-auto">
-            <button type="button" className="w-[124px] h-12 border border-border rounded-4xl font-medium leading-[1.25] tracking-tight focus:outline-none hover:border-button focus:border-button transition-border duration-250 ease-in-out">Log In</button>
+            <LoginForm />
             <RegistrationForm />
           </div>
         </div>

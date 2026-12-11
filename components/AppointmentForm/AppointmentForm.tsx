@@ -214,7 +214,7 @@ export default function AppointmentForm({ psychologist }: AppointmentFormProps) 
               />
               
             </FieldGroup>
-            <Button form="appointment-form" type="submit" className="flex justify-center items-center h-[52px] font-normal text-base/[1.25] text-bg-primary bg-button hover:bg-button-hover focus:bg-button-hover rounded-[30px] active:bg-transparent active:border active:border-button-hover active:text-main transition-colors duration-250 ease-in-out">Send</Button>
+            <Button form="appointment-form" type="submit" className="flex justify-center items-center h-[52px] font-normal text-base/[1.25] text-bg-primary bg-button hover:bg-button-hover focus:bg-button-hover rounded-[30px] active:bg-transparent active:border active:border-button active:text-main transition-colors duration-250 ease-in-out">Send</Button>
           </DialogContent>
         </form>
       </Dialog>

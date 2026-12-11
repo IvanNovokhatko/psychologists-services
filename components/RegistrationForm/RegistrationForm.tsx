@@ -58,7 +58,7 @@ export default function RegistrationForm() {
       <Dialog>
         <form id="registration-form" onSubmit={form.handleSubmit(onSubmit)}>
           <DialogTrigger render={<Button variant="default" className="py-[14px] px-8 w-full max-w-[171px] h-12 leading-[1.25] tracking-tight text-bg-primary bg-button hover:bg-button-hover hover:text-bg-primary focus:bg-button-hover focus:text-bg-primary focus:outline-none active:bg-transparent active:border active:border-button-hover active:text-main transmition-colors duration-250 ease-in-out rounded-[30px]">Registration</Button>} />
-          <DialogContent className="sm:max-w-sm w-150 sm:max-w-xl max-h-[90vh] overflow-y-auto no-scrollbar">
+          <DialogContent className="sm:max-w-sm w-[566px] sm:max-w-xl max-h-[90vh] overflow-y-auto no-scrollbar">
             <DialogHeader>
               <DialogTitle>Registration</DialogTitle>
               <DialogDescription>
@@ -123,7 +123,7 @@ export default function RegistrationForm() {
               />
               
             </FieldGroup>
-            <Button form="registration-form" type="submit" className="flex justify-center items-center h-[52px] font-normal text-base/[1.25] text-bg-primary bg-button hover:bg-button-hover focus:bg-button-hover rounded-[30px] active:bg-transparent active:border active:border-button-hover active:text-main transition-colors duration-250 ease-in-out">Sign Up</Button>
+            <Button form="registration-form" type="submit" className="flex justify-center items-center h-[52px] font-normal text-base/[1.25] text-bg-primary bg-button hover:bg-button-hover focus:bg-button-hover rounded-[30px] active:bg-transparent active:border active:border-button active:text-main transition-colors duration-250 ease-in-out">Sign Up</Button>
           </DialogContent>
         </form>
       </Dialog>
