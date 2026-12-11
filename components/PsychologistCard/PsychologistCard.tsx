@@ -5,6 +5,7 @@ import Image from "next/image";
 import { FaRegHeart } from "react-icons/fa6";
 import { FaStar } from "react-icons/fa6";
 import { useState } from "react";
+import AppointmentForm from "../AppointmentForm/AppointmentForm";
 
 interface PsychologistCardProps {
   psychologist: Psychologist;
@@ -64,7 +65,7 @@ export default function PsychologistCard({ psychologist }: PsychologistCardProps
                 )}
               </ul>
 
-              <button type="button" className="mt-10 py-[14px] px-8 w-full max-w-[227px] h-12 leading-[1.25] tracking-tight text-bg-primary bg-button hover:bg-button-hover focus:bg-button-hover focus:outline-none transmition-background duration-250 ease-in-out rounded-[30px]">Make an appointment</button>
+              <AppointmentForm psychologist={psychologist}/>
             </div>
           </div>
         </div>
