@@ -18,6 +18,7 @@
   --color-second: #8a8a89;
   --color-select: #191a154d;
   --color-text: rgba(25, 26, 21, 0.5);
+  --color-backdrop: #191A15;
   --color-border: rgba(25, 26, 21, 0.102);
   --color-white: #fff;
   --color-yellow: #fbc75e;
@@ -140,6 +141,16 @@ body {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+@utility no-scrollbar {
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @layer base {

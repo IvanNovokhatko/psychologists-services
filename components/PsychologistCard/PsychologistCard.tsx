@@ -13,7 +13,6 @@ interface PsychologistCardProps {
 
 export default function PsychologistCard({ psychologist }: PsychologistCardProps) {
   const [expanded, setExpanded] = useState(false);
-  const [open, setOpen] = useState(true);
 
   return (
     <>
@@ -66,13 +65,11 @@ export default function PsychologistCard({ psychologist }: PsychologistCardProps
                 )}
               </ul>
 
-              <button type="button" className="mt-10 py-[14px] px-8 w-full max-w-[227px] h-12 leading-[1.25] tracking-tight text-bg-primary bg-button hover:bg-button-hover focus:bg-button-hover focus:outline-none transmition-background duration-250 ease-in-out rounded-[30px]">Make an appointment</button>
+              <AppointmentForm psychologist={psychologist}/>
             </div>
           </div>
         </div>
       </li>
-
-      {open && <AppointmentForm psychologist={psychologist} />}
     </>
   );
 }
