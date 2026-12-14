@@ -2,9 +2,10 @@
 
 import { Psychologist } from "@/types/psychologist";
 import Image from "next/image";
-import { FaRegHeart } from "react-icons/fa6";
-import { FaStar } from "react-icons/fa6";
+import { FaRegHeart, FaHeart, FaStar } from "react-icons/fa6";
+import { useAuth } from "../AuthProvider/AuthProvider";
 import { useState } from "react";
+import toast from "react-hot-toast";
 import AppointmentForm from "../AppointmentForm/AppointmentForm";
 
 interface PsychologistCardProps {
@@ -13,6 +14,18 @@ interface PsychologistCardProps {
 
 export default function PsychologistCard({ psychologist }: PsychologistCardProps) {
   const [expanded, setExpanded] = useState(false);
+
+  const { user, favoriteIds, toggleFavorite } = useAuth();
+  const psyId = String(psychologist.id);
+  const isFavorite = Boolean(user && favoriteIds.includes(psyId));
+
+  const handleFavoriteClick = async () => {
+    if (!user) {
+      toast.error("Please log in to add psychologists to favorites");
+      return;
+    }
+    await toggleFavorite(psyId);
+  };
 
   return (
     <>
@@ -30,7 +43,11 @@ export default function PsychologistCard({ psychologist }: PsychologistCardProps
             <div className="flex items-center max-h-[24px]">
               <p className="flex gap-2 items-center pr-4 max-h-[16px] border-r-2 border-border leading-[1.5] font-medium fill-yellow"><FaStar fill="current" size={16} />Rating: {psychologist.rating}</p>
               <p className="flex gap-1 ml-4 leading-[1.5] font-medium">Price / 1 hour: <span className="text-green-accent">{psychologist.price_per_hour}$</span></p>
-              <button type="button" className="ml-7 w-[26px] h-[26px] hover:fill-button focus:fill-button focus:outline-none transmition-fill duration-250 ease-in-out"><FaRegHeart size={26} fill="current" /></button>
+              <button type="button" onClick={handleFavoriteClick} aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"} className="ml-7 w-[26px] h-[26px] cursor-pointer focus:outline-none transition-transform duration-200">{
+                isFavorite ?
+                  <FaHeart size={26} className="fill-button text-button" /> :
+                  <FaRegHeart size={26} className="fill-main hover:fill-button transition-colors duration-250" />
+              }</button>
             </div>
           </div>
 

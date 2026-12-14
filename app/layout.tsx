@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header/>
           <main>
             {children}
-            <Toaster/>
+            <Toaster position="top-left" />
           </main>
         </AuthProvider>
       </body>

@@ -1,4 +1,4 @@
-import { ref, query, get, limitToFirst, limitToLast, orderByKey, orderByChild, startAfter, endBefore, startAt, endAt } from "firebase/database";
+import { ref, query, get, set, remove, child, limitToFirst, limitToLast, orderByKey, orderByChild, startAfter, endBefore, startAt, endAt } from "firebase/database";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword , updateProfile, signOut } from "firebase/auth";
 import { db, auth } from "@/lib/api/firebase";
 import toast from 'react-hot-toast';
@@ -92,5 +92,97 @@ export async function logoutUser() {
   } catch (error) {
     toast.error("Something went wrong, please try again");
     throw error;
+  }
+}
+
+export async function getFavoriteIndexes(userId: string): Promise<string[]> {
+  try {
+    const favRef = ref(db, `users/${userId}/favorites`);
+    const snapshot = await get(favRef);
+    if (!snapshot.exists()) return [];
+    const val = snapshot.val();
+    return Array.isArray(val) ? val : Object.values(val);
+  } catch (error) {
+    toast.error("Failed to load favorites");
+    return [];
+  }
+}
+
+export async function toggleFavoriteIndex(userId: string, index: string): Promise<string[]> {
+  try {
+    const current = await getFavoriteIndexes(userId);
+    const exists = current.includes(index);
+    const updated = exists
+      ? current.filter((item) => item !== index)
+      : [...current, index];
+
+    await set(ref(db, `users/${userId}/favorites`), updated);
+    return updated;
+  } catch (error) {
+    toast.error("Something went wrong, please try again");
+    throw error;
+  }
+}
+
+export async function getFavoritePsychologists(
+  indexes: string[],
+  PER_PAGE: number,
+  filter: string | null,
+  page: number = 1
+): Promise<{ items: Psychologist[]; hasMore: boolean }> {
+  try {
+    if (indexes.length === 0) {
+      return { items: [], hasMore: false };
+    }
+
+    const dbRef = ref(db, "psychologists");
+    const snapshots = await Promise.all(
+      indexes.map((idx) => get(child(dbRef, idx)))
+    );
+
+    let items: Psychologist[] = [];
+    snapshots.forEach((snap) => {
+      if (snap.exists()) {
+        items.push({ id: snap.key, ...snap.val() } as Psychologist);
+      }
+    });
+
+    switch (filter) {
+      case "z to a":
+        items.sort((a, b) => b.name.localeCompare(a.name));
+        break;
+      case "less than 10":
+        items = items
+          .filter((p) => p.price_per_hour <= 10)
+          .sort((a, b) => a.price_per_hour - b.price_per_hour);
+        break;
+      case "greater than 10":
+        items = items
+          .filter((p) => p.price_per_hour >= 10)
+          .sort((a, b) => a.price_per_hour - b.price_per_hour);
+        break;
+      case "popular":
+        items = items
+          .filter((p) => p.rating >= 4.5)
+          .sort((a, b) => a.rating - b.rating);
+        break;
+      case "not popular":
+        items = items
+          .filter((p) => p.rating <= 4.4)
+          .sort((a, b) => a.rating - b.rating);
+        break;
+      case "show all":
+        break;
+      default: 
+        items.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    const paginated = items.slice(0, page * PER_PAGE);
+    const hasMore = paginated.length < items.length;
+
+    return { items: paginated, hasMore };
+  } catch (error) {
+    toast.error("Something went wrong");
+    return { items: [], hasMore: false };
   }
 }
