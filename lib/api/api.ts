@@ -1,5 +1,6 @@
 import { ref, query, get, limitToFirst, limitToLast, orderByKey, orderByChild, startAfter, endBefore, startAt, endAt } from "firebase/database";
-import { db } from "@/lib/api/firebase";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword , updateProfile, signOut } from "firebase/auth";
+import { db, auth } from "@/lib/api/firebase";
 import toast from 'react-hot-toast';
 import type { Psychologist } from "@/types/psychologist";
 
@@ -58,3 +59,38 @@ export async function getPsychologists(PER_PAGE: number, filter: string | null, 
       return []
     };
 };
+
+export async function registerUser(email: string, password: string, name: string) {
+
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+
+    await updateProfile(userCredential.user, {
+      displayName: name,
+    });
+
+    return userCredential.user;
+  } catch (error) {
+    toast.error("Something went wrong, please try again")
+    throw error;
+  }
+}
+
+export async function loginUser(email: string, password: string) {
+  try {
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    return userCredential.user;
+  } catch (error) {
+    toast.error("Invalid email or password, please try again");
+    throw error;
+  }
+}
+
+export async function logoutUser() {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    toast.error("Something went wrong, please try again");
+    throw error;
+  }
+}

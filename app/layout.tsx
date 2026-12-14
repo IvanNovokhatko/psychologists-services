@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Geist } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header/Header";
+import { AuthProvider } from "@/components/AuthProvider/AuthProvider";
 import { cn } from "@/lib/utils";
 import { Toaster } from 'react-hot-toast';
 
@@ -26,11 +27,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", inter.variable, "font-sans", geist.variable)}
     >
       <body className="min-h-full flex flex-col">
-        <Header/>
-        <main>
-          {children}
-          <Toaster/>
-        </main>
+        <AuthProvider>
+          <Header/>
+          <main>
+            {children}
+            <Toaster/>
+          </main>
+        </AuthProvider>
       </body>
     </html>
   );

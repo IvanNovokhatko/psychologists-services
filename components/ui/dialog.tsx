@@ -138,7 +138,7 @@ function DialogDescription({
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={cn(
-        "font-inter text-base text-text leading-[1.25] *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground tracking-tight",
+        "font-inter text-base text-text leading-[1.25] *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
         className
       )}
       {...props}

@@ -28,10 +28,6 @@ export default function Psychologists() {
     return () => { ignore = true; };
   }, [filter]);
 
-  const handleIsLoading = () => {
-    setIsLoading(true);
-  };
-
   const handleLoadMore = async () => {
     setIsLoading(true);
 
